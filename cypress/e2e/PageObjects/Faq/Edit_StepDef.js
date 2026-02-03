@@ -1,7 +1,9 @@
 import { Given, When, Then, And } from "cypress-cucumber-preprocessor/steps";
 
-Given("I navigate to the FAQ settings page", () => {
-  cy.visit("http://ogc404gswg4oogcc0g088wsk.185.198.27.143.sslip.io/settings/faq");
+Given("that I have accessed the FAQ page", () => {
+  cy.get('[data-testid="option-icon-settings"]').click();
+  cy.get('[data-testid="submenu-faq"]').click();
+  cy.url().should("include", "/settings/faq");
 });
 
 And("an FAQ exists in the list", () => {
@@ -11,11 +13,13 @@ And("an FAQ exists in the list", () => {
 
 When("I click on the three-dot menu for the FAQ", () => {
   // Click the three-dot menu button (•••) in the first FAQ row
-  cy.get("table tbody tr").first().within(() => {
-    cy.get("button").contains("•••", { matchCase: false }).click();
-    // Alternative: Look for action buttons
-    // cy.get("button[aria-label*='menu'], button[aria-label*='action']").click();
-  });
+  cy.get("table tbody tr")
+    .first()
+    .within(() => {
+      cy.get("button").contains("•••", { matchCase: false }).click();
+      // Alternative: Look for action buttons
+      // cy.get("button[aria-label*='menu'], button[aria-label*='action']").click();
+    });
 });
 
 And("I click on the edit option", () => {
