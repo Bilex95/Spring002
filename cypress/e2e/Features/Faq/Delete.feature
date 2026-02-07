@@ -1,4 +1,4 @@
-Feature: FAQ Delete functionality
+Feature: DELETE FAQ
 
   @DeleteFAQ
   Scenario: Successfully delete an FAQ

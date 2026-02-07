@@ -1,7 +1,7 @@
 import { Given, When, Then, And } from "cypress-cucumber-preprocessor/steps";
 
 Given("I navigate to the FAQ settings page", () => {
-  cy.visit("http://ogc404gswg4oogcc0g088wsk.185.198.27.143.sslip.io/settings/faq");
+  cy.visit("https://cypress-course-apps-signup.vercel.app/settings/faq");
 });
 
 And("an FAQ exists in the list", () => {

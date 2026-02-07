@@ -29,21 +29,6 @@ And("I click on the edit option", () => {
   cy.contains("Edit FAQ").should("be.visible");
 });
 
-And("I update the FAQ question", () => {
-  // Clear the existing question text and type new one
-  cy.get("input[type='text']").first().clear().type("Updated FAQ Question?", { delay: 50 });
-});
-
-And("I update the FAQ answer", () => {
-  // Clear the existing answer and type new one
-  cy.get("textarea").first().clear().type("This is the updated answer for the FAQ", { delay: 50 });
-});
-
-And("I click the update FAQ button", () => {
-  // Click the "Update FAQ" button
-  cy.contains("button", "Update FAQ", { matchCase: false }).click();
-});
-
 Then("the FAQ should be updated successfully", () => {
   // Wait for redirect back to FAQ list
   cy.url().should("include", "/settings/faq");

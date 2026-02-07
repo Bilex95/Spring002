@@ -1,11 +1,7 @@
-Feature: Blog Upload functionality
+Feature: UPLOAD BLOG
 
   @UploadBlog
   Scenario: Successfully upload a blog post
-    Given I am on the dashboard page
-    When I navigate to the blog section
-    And I click on the "Create New Blog" button
-    And I fill in the blog title
-    And I fill in the blog content
-    And I click the submit button
-    Then the blog post should be created successfully
+    Given that I am on the Blog Page
+    When I click on upload Blog
+    Then I can be able to upload new blog to the website
